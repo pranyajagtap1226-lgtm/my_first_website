@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutureTech Academy</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f8f6ff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        header {
+            background-color: #32145c;
+            color: white;
+            padding: 15px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 10px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #d6b8ff;
+        }
+
+        /* Home Section */
+        .home {
+            background: linear-gradient(120deg, #32145c, #8145b8);
+            color: white;
+            text-align: center;
+            padding: 90px 20px;
+        }
+
+        .home h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .home p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #ffffff;
+            color: #512582;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background-color: #e5d5ff;
+        }
+
+        /* Common Section Design */
+        section {
+            padding: 55px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #512582;
+            font-size: 30px;
+            margin-bottom: 30px;
+        }
+
+        /* Introduction */
+        .intro {
+            text-align: center;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .intro p {
+            margin-bottom: 15px;
+        }
+
+        .intro ul {
+            display: inline-block;
+            text-align: left;
+            margin-top: 10px;
+        }
+
+        /* About Section */
+        .about {
+            background-color: #eee5fa;
+        }
+
+        .about-content {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .about-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            flex: 1;
+            min-width: 220px;
+            box-shadow: 0 3px 10px #d5c6e8;
+        }
+
+        .about-box h3 {
+            color: #682e9b;
+            margin-bottom: 10px;
+        }
+
+        /* Features */
+        .features {
+            text-align: center;
+        }
+
+        .feature-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .feature-box {
+            background-color: white;
+            padding: 25px;
+            width: 220px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #ddd;
+        }
+
+        .feature-box h3 {
+            color: #682e9b;
+            margin-bottom: 10px;
+        }
+
+        .feature-icon {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        /* Courses */
+        .courses {
+            background-color: #eee5fa;
+        }
+
+        .course-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .course-card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 10px #d5c6e8;
+        }
+
+        .course-card h3 {
+            color: #682e9b;
+            margin-bottom: 10px;
+        }
+
+        .course-card p {
+            margin-bottom: 15px;
+        }
+
+        .course-card a {
+            color: white;
+            background-color: #682e9b;
+            padding: 9px 18px;
+            text-decoration: none;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .course-card a:hover {
+            background-color: #32145c;
+        }
+
+        /* Registration Form */
+        .registration {
+            background-color: white;
+        }
+
+        form {
+            max-width: 600px;
+            margin: auto;
+            background-color: #f4edfc;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        form label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        form input,
+        form select,
+        form textarea {
+            width: 100%;
+            padding: 11px;
+            margin-top: 6px;
+            border: 1px solid #bba5d5;
+            border-radius: 6px;
+        }
+
+        form button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            background-color: #682e9b;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        form button:hover {
+            background-color: #32145c;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background-color: #eee5fa;
+        }
+
+        .testimonial-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .testimonial-box {
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            flex: 1;
+            min-width: 220px;
+            box-shadow: 0 3px 10px #d5c6e8;
+        }
+
+        .testimonial-box h4 {
+            color: #682e9b;
+            margin-top: 12px;
+        }
+
+        /* Contact Section */
+        .contact {
+            text-align: center;
+        }
+
+        .contact p {
+            margin: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #32145c;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav {
+                margin-top: 12px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 6px;
+            }
+
+            .home h1 {
+                font-size: 30px;
+            }
+
+            .course-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .course-container {
+                grid-template-columns: 1fr;
+            }
+
+            .home h1 {
+                font-size: 26px;
+            }
+
+            section {
+                padding: 40px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <div class="logo">FutureTech Academy</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#courses">Courses</a>
+            <a href="#features">Features</a>
+            <a href="#register">Register</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section class="home" id="home">
+        <h1>Welcome to FutureTech Academy</h1>
+
+        <p>Learn Today, Lead Tomorrow!</p>
+
+        <p>
+            Build your skills and explore the world of technology
+            with our online learning programs.
+        </p>
+
+        <a href="#courses" class="btn">Explore Courses</a>
+    </section>
+
+    <!-- Introduction Section -->
+    <section class="intro">
+        <h2 class="section-title">Introduction</h2>
+
+        <p>
+            FutureTech Academy is an online learning platform that
+            helps students develop technical and professional skills.
+            We provide quality education through simple lessons,
+            practical learning and expert guidance.
+        </p>
+
+        <p>Our academy focuses on:</p>
+
+        <ul>
+            <li>Quality online education</li>
+            <li>Practical and skill-based learning</li>
+            <li>Industry-related courses</li>
+            <li>Career development opportunities</li>
+        </ul>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2 class="section-title">About Our Academy</h2>
+
+        <div class="about-content">
+
+            <div class="about-box">
+                <h3>Who We Are</h3>
+                <p>
+                    FutureTech Academy is a digital learning platform
+                    designed to make technology education easy and
+                    accessible for everyone.
+                </p>
+            </div>
+
+            <div class="about-box">
+                <h3>Our Mission</h3>
+                <p>
+                    Our mission is to provide affordable and quality
+                    education that helps students improve their skills
+                    and achieve their career goals.
+                </p>
+            </div>
+
+            <div class="about-box">
+                <h3>Our Vision</h3>
+                <p>
+                    Our vision is to become a trusted online learning
+                    platform that prepares students for future
+                    technology challenges.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2 class="section-title">Why Choose Us?</h2>
+
+        <div class="feature-container">
+
+            <div class="feature-box">
+                <div class="feature-icon">📚</div>
+                <h3>Expert Guidance</h3>
+                <p>Learn from experienced instructors.</p>
+            </div>
+
+            <div class="feature-box">
+                <div class="feature-icon">💻</div>
+                <h3>Online Learning</h3>
+                <p>Study anytime and from anywhere.</p>
+            </div>
+
+            <div class="feature-box">
+                <div class="feature-icon">🎓</div>
+                <h3>Certificates</h3>
+                <p>Receive certificates after course completion.</p>
+            </div>
+
+            <div class="feature-box">
+                <div class="feature-icon">🚀</div>
+                <h3>Career Growth</h3>
+                <p>Improve your skills for better opportunities.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="courses" id="courses">
+        <h2 class="section-title">Our Popular Courses</h2>
+
+        <div class="course-container">
+
+            <div class="course-card">
+                <h3>Web Development</h3>
+                <p>Learn HTML, CSS and JavaScript to create websites.</p>
+                <a href="#register">Enroll Now</a>
+            </div>
+
+            <div class="course-card">
+                <h3>Python Programming</h3>
+                <p>Learn Python programming from basic to advanced.</p>
+                <a href="#register">Enroll Now</a>
+            </div>
+
+            <div class="course-card">
+                <h3>Data Science</h3>
+                <p>Explore data analysis and data visualization.</p>
+                <a href="#register">Enroll Now</a>
+            </div>
+
+            <div class="course-card">
+                <h3>Artificial Intelligence</h3>
+                <p>Understand AI concepts and their applications.</p>
+                <a href="#register">Enroll Now</a>
+            </div>
+
+            <div class="course-card">
+                <h3>Cloud Computing</h3>
+                <p>Learn cloud technology and online services.</p>
+                <a href="#register">Enroll Now</a>
+            </div>
+
+            <div class="course-card">
+                <h3>Cyber Security</h3>
+                <p>Learn the basics of digital security and protection.</p>
+                <a href="#register">Enroll Now</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Registration Form -->
+    <section class="registration" id="register">
+        <h2 class="section-title">Student Registration</h2>
+
+        <form action="#" method="post">
+
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" name="name"
+                   placeholder="Enter your full name" required>
+
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" name="email"
+                   placeholder="Enter your email" required>
+
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" name="phone"
+                   placeholder="Enter your phone number"
+                   pattern="[0-9]{10}" required>
+
+            <label for="course">Select Course:</label>
+            <select id="course" name="course" required>
+                <option value="">-- Select a Course --</option>
+                <option>Web Development</option>
+                <option>Python Programming</option>
+                <option>Data Science</option>
+                <option>Artificial Intelligence</option>
+                <option>Cloud Computing</option>
+                <option>Cyber Security</option>
+            </select>
+
+            <label for="message">Why do you want to join us?</label>
+            <textarea id="message" name="message" rows="4"
+                      placeholder="Write your message"></textarea>
+
+            <button type="submit">Submit Registration</button>
+
+        </form>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <h2 class="section-title">What Our Students Say</h2>
+
+        <div class="testimonial-container">
+
+            <div class="testimonial-box">
+                <p>
+                    "The courses are easy to understand and helped
+                    me improve my technical knowledge."
+                </p>
+                <h4>- Rahul Sharma</h4>
+            </div>
+
+            <div class="testimonial-box">
+                <p>
+                    "I enjoyed learning through practical examples.
+                    The academy provides a good learning experience."
+                </p>
+                <h4>- Priya Patil</h4>
+            </div>
+
+            <div class="testimonial-box">
+                <p>
+                    "The online courses helped me learn new skills
+                    at my own pace."
+                </p>
+                <h4>- Aman Verma</h4>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Contact Us</h2>
+
+        <p><strong>Email:</strong> info@futuretechacademy.com</p>
+        <p><strong>Phone:</strong> +91 9876543210</p>
+        <p><strong>Address:</strong> Pune, Maharashtra, India</p>
+
+        <p>
+            Have questions? Contact us to know more about
+            our courses and learning programs.
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 FutureTech Academy. All Rights Reserved.</p>
+        <p>Learn Today, Lead Tomorrow!</p>
+    </footer>
+
+</body>
+</html>
